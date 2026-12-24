@@ -1,0 +1,52 @@
+{
+  "note": "Synthetic data calibrated to the reported project figures. Not Falhari data.",
+  "unit_margin": {
+    "aggregator": 0.20754285714285714,
+    "direct": 0.35571428571428565
+  },
+  "bridge": [
+    {
+      "step": "Baseline",
+      "margin": 0.253257914295122,
+      "change": 0.0
+    },
+    {
+      "step": "Channel shift",
+      "margin": 0.28571848787311216,
+      "change": 0.03246057357799015
+    },
+    {
+      "step": "Delivery batching",
+      "margin": 0.304561437817736,
+      "change": 0.01884294994462382
+    },
+    {
+      "step": "Smarter discounts",
+      "margin": 0.3151134897867252,
+      "change": 0.010552051968989229
+    },
+    {
+      "step": "Bundles (AOV)",
+      "margin": 0.3271458879247491,
+      "change": 0.01203239813802387
+    }
+  ],
+  "margin_expansion_pp": 7.388797362962707,
+  "required_delivery_subsidy": 24.422806264901013,
+  "direct_order_growth_in_campaign": 0.35432230522945574,
+  "visibility": {
+    "multiple": 13.804786485218207,
+    "ci_low": 11.083716258707318,
+    "ci_high": 17.22957859392488
+  },
+  "engagement": {
+    "baseline_rate": 0.4195,
+    "campaign_rate": 0.482875,
+    "lift": 0.151072705601907,
+    "ci_low": 0.10879552496870049,
+    "ci_high": 0.19496186965499906,
+    "p_value": 9.263270676188802e-14,
+    "mix_adjusted_lift": 0.15188195939115157
+  },
+  "ab_test_sessions_per_arm": 1122
+}

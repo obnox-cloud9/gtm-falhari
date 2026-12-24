@@ -1,0 +1,57 @@
+# Every number the project depends on lives here.
+# Tags: [project] = figure from the original 2024 project
+#       [public]  = anchored to a public source (see README)
+#       [assumed] = illustrative planning value, NOT Falhari data
+
+seed: 2024
+
+project:
+  target_direct_order_growth: 0.90    # [project] target
+  target_margin_expansion: 0.066      # [project] target, read as percentage points
+  reported_visibility_multiple: 12.0  # [project] result, used to calibrate the synthetic posts
+  reported_engagement_lift: 0.14      # [project] result, used to calibrate the synthetic sessions
+
+periods:                              # [assumed] four weeks each
+  baseline: ["2024-06-03", "2024-06-30"]
+  campaign: ["2024-07-01", "2024-07-28"]
+
+orders:                               # orders per four-week period
+  baseline: {swiggy: 1200, zomato: 900, web_app: 360}   # [assumed]
+  campaign: {swiggy: 1170, zomato: 870, web_app: 375}   # [assumed]
+
+economics:
+  aov: 280                            # [public] listed items run roughly Rs 230-310
+  cogs_pct: 0.38                      # [assumed]
+  packaging: 12                       # [assumed] Rs per order
+  aggregator:
+    commission_pct: 0.22              # [public] reported range is roughly 18-30%
+    gst_on_commission: 0.18           # [public]
+    ads_pct: 0.03                     # [assumed]
+    discount_pct: 0.08                # [assumed]
+  direct:
+    gateway_pct: 0.02                 # [assumed]
+    discount_pct: 0.08                # [assumed]
+    delivery_subsidy: 30              # [assumed] Rs per order paid by the brand
+    chatbot_cost: 4                   # [assumed] Rs per order
+
+plan:
+  shift_share: 0.60                   # [assumed] share of new direct orders moved from aggregators
+  levers:                             # [assumed] applied on top of the channel shift, in this order
+    delivery_subsidy: 20              # batch deliveries into slots
+    discount_pct: 0.06                # replace blanket discounts with loyalty credit
+    aov: 310                          # fruit box + juice bundles
+
+chatbot:
+  sessions: {baseline: 6000, campaign: 8000}            # [assumed]
+  engaged_rate: {instagram: 0.40, whatsapp: 0.50, web: 0.39, influencer: 0.421}  # [assumed]
+  mix:                                                  # [assumed]
+    baseline: {instagram: 0.35, whatsapp: 0.25, web: 0.40}
+    campaign: {instagram: 0.245, whatsapp: 0.175, web: 0.28, influencer: 0.30}
+  step_rates: {menu: 0.72, cart: 0.55, checkout: 0.72, order: 0.78}              # [assumed]
+
+influencer:                           # [assumed]
+  creators: 8
+  posts_per_creator: 4
+  own_posts: {baseline: 20, campaign: 12}
+  own_median_impressions: 1200
+  cost_per_post: [1200, 2500]
